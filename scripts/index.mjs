@@ -21,7 +21,8 @@ for(const [id,kind,name,permissions] of [
   ['dingtalk','channel','钉钉',['钉钉 Stream','消息收发']],
   ['search','tool','联网搜索',['Wikipedia','GitHub 搜索']],
   ['browser','tool','浏览器阅读',['访问指定的公开 HTTPS 页面','启动独立无头浏览器']],
-  ['tools','tool','文本工具',[]]
+  ['tools','tool','文本工具',[]],
+  ['computer','tool','电脑操作',['本机 NOCA 窗口观察','审批后操作指定窗口']]
 ]){
   const code=codes[id]=await source(id)
   registry.adapters.push({id,kind,name,permissions,version:['feishu','browser','wechat'].includes(id)?'1.1.0':'1.0.0',license:'MIT',protocol:'opencot.ipc/1',

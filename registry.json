@@ -122,6 +122,21 @@
       "sha256": "8dfe6b1a710b41beace1d834f9c826a7f1373ec797895433427534e234133d79",
       "worker": "22088f9f5f9d871bd5d94b1f4475b0a531557c79408a43b08391bd50093236a7",
       "size": 595
+    },
+    {
+      "id": "computer",
+      "kind": "tool",
+      "name": "电脑操作",
+      "permissions": [
+        "本机 NOCA 窗口观察",
+        "审批后操作指定窗口"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "protocol": "opencot.ipc/1",
+      "sha256": "4c332ce589f905addd3d7d903e299b7ecd9fa29e3209d345041e2b9e91b7a1f3",
+      "worker": "22088f9f5f9d871bd5d94b1f4475b0a531557c79408a43b08391bd50093236a7",
+      "size": 5510
     }
   ],
   "skills": [

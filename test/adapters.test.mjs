@@ -37,7 +37,7 @@ test('WeCom, WeChat and DingTalk normalize private and group addresses',()=>{
 })
 test('catalog entries match shipped sources',async()=>{
   const {adapters}=JSON.parse(await readFile(new URL('../registry.json',import.meta.url)))
-  assert.equal(adapters.length,8)
+  assert.equal(adapters.length,9)
   for(const meta of adapters)for(const [file,expected] of [[meta.id,meta.sha256],['worker',meta.worker]]){
     const bytes=await readFile(new URL('../plugins/'+file+'.mjs',import.meta.url))
     assert.equal(createHash('sha256').update(bytes).digest('hex'),expected)
