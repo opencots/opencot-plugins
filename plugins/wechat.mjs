@@ -10,13 +10,14 @@ export function decode(message) {
   return event(message.message_id??message.client_id,message.from_user_id,false,message.from_user_id,text)
 }
 
-run(async ({token},receive,cursor='',save)=>{
+run(async ({token,baseurl='https://ilinkai.weixin.qq.com'},receive,cursor='',save)=>{
+  if(!/^https:\/\/[a-z0-9-]+\.weixin\.qq\.com$/.test(baseurl))throw Error('host')
   const api=async (method,body)=>{
     const headers={'iLink-App-Id':'bot','iLink-App-ClientVersion':'65536',
       AuthorizationType:'ilink_bot_token',Authorization:'Bearer '+token,
       'X-WECHAT-UIN':Buffer.from(String(randomBytes(4).readUInt32BE())).toString('base64')}
-    const result=await post('https://ilinkai.weixin.qq.com/ilink/bot/'+method,
-      {...body,base_info:{channel_version:'1.0.0',bot_agent:'opencot-agent'}},headers,65000)
+    const result=await post(baseurl+'/ilink/bot/'+method,
+      {...body,base_info:{channel_version:'1.1.0',bot_agent:'opencot-agent'}},headers,65000)
     if(result.ret||result.errcode)throw Error('wechat')
     return result
   }

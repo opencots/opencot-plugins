@@ -29,12 +29,12 @@
         "飞书长连接",
         "消息收发"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "protocol": "opencot.ipc/1",
-      "sha256": "d372cf2a85f86755d1812cbf456c27928cb6a318e7ca51bc1aed322c16980328",
+      "sha256": "43edc389e30322190f725321eea1bfb130e3a556c8a5ab4bc2f94084b6bb80e0",
       "worker": "22088f9f5f9d871bd5d94b1f4475b0a531557c79408a43b08391bd50093236a7",
-      "size": 5524
+      "size": 9301
     },
     {
       "id": "wechat",
@@ -44,12 +44,12 @@
         "微信 iLink",
         "消息收发"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "protocol": "opencot.ipc/1",
-      "sha256": "6b5d69b51ea7e827c501255fa6705516822d020b9b7f0db38e08715dd173baaf",
+      "sha256": "f79588fa5eb8a63dcca07ea20277c4350cff57f40519133cbb0c0072c2d68caf",
       "worker": "22088f9f5f9d871bd5d94b1f4475b0a531557c79408a43b08391bd50093236a7",
-      "size": 1873
+      "size": 1974
     },
     {
       "id": "wecom",
@@ -104,12 +104,12 @@
         "访问指定的公开 HTTPS 页面",
         "启动独立无头浏览器"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "protocol": "opencot.ipc/1",
-      "sha256": "58124a0d7aacfae927622a8310ae7fadd92ffb6a5228df61c248f6d80f9fe44f",
+      "sha256": "e93828e6006908a35b87394bbee4cd0b1a78e3b273960eea5eda16820440848e",
       "worker": "22088f9f5f9d871bd5d94b1f4475b0a531557c79408a43b08391bd50093236a7",
-      "size": 4745
+      "size": 14128
     },
     {
       "id": "tools",
@@ -122,6 +122,29 @@
       "sha256": "8dfe6b1a710b41beace1d834f9c826a7f1373ec797895433427534e234133d79",
       "worker": "22088f9f5f9d871bd5d94b1f4475b0a531557c79408a43b08391bd50093236a7",
       "size": 595
+    }
+  ],
+  "skills": [
+    {
+      "id": "review-spec",
+      "name": "需求评审",
+      "description": "两轮处理，先发现歧义，再生成可验证的验收条件。",
+      "version": "1.0.0",
+      "steps": [
+        "请列出这份需求中的歧义和边界条件。\n{{input}}",
+        "基于需求和评审意见生成验收清单，明确尚待确认的假设。\n{{input}}\n{{previous}}"
+      ],
+      "example": "希望用户可以离线浏览自己的资料。"
+    },
+    {
+      "id": "weekly-report",
+      "name": "周报整理",
+      "description": "从工作记录中整理本周成果、风险和下周计划。",
+      "version": "1.0.0",
+      "steps": [
+        "仅根据以下工作记录撰写周报，分为成果、风险和计划，缺失内容标为待确认。\n{{input}}"
+      ],
+      "example": "周一完成导入功能，周三发现旧数据不兼容，下周安排迁移。"
     }
   ]
 }

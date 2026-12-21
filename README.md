@@ -2,7 +2,13 @@
 
 面向 OpenCoT Agent 和桌面端的插件目录与渠道协议草案。第一个示例用本机子进程模拟一条私聊，演示如何收消息、回复、确认投递，并识别重复事件。
 
-**[OpenCoT Agent v0.9.7](https://github.com/opencots/opencot-agent/releases/tag/v0.9.7)** 支持此目录里的官方适配器。桌面独立模式尚未直接接入本仓。原始 NDJSON 示例仍可离线运行。正式适配器使用独立的 Node IPC 进程接口。
+**[OpenCoT Agent v0.9.9](https://github.com/opencots/opencot-agent/releases/tag/v0.9.9)** 支持此目录里的官方适配器。桌面独立模式尚未直接接入本仓。原始 NDJSON 示例仍可离线运行。正式适配器使用独立的 Node IPC 进程接口。
+
+## 技能目录
+
+[skills](skills) 包含周报整理和需求评审两个可安装示例。技能只包含提示词和元数据，由 [lib/skill.mjs](lib/skill.mjs) 校验。每个文件名与技能 ID 对应，示例和 1 至 5 个步骤必填。首步必须引用 `{{input}}`，后续可引用 `{{previous}}`。不允许执行脚本或声明额外权限。使用 `node scripts/index.mjs` 生成目录，提交前执行 `node --test`。在相邻的 Agent 开发仓库中同步内置目录可加 `--bundle`。
+
+在本机 Agent 的「插件与渠道 → 技能与协作」审查、安装和启用。对话安装需选择「本次执行任务」并批准本次申请。同步目录能发现新技能。新增可执行插件 ID 需要宿主显式支持。
 
 ## 在 Agent 中使用
 
@@ -14,17 +20,17 @@ opencot-agent plugin list
 opencot-agent plugin install feishu
 ```
 
-安装后通过本机界面填写凭据和主人 ID，再启用插件。各平台前置条件、操作范围和限制详见 [Agent 渠道说明](https://github.com/opencots/opencot-agent/blob/v0.9.7/README.md#插件与渠道)。
+安装后通过本机界面填写凭据和主人 ID，再启用插件。各平台前置条件、操作范围和限制详见 [Agent 渠道说明](https://github.com/opencots/opencot-agent/blob/v0.9.9/README.md#插件与渠道)。
 
 | ID | 功能 |
 | --- | --- |
 | loopback | 离线收发测试 |
-| feishu | 飞书长连接、私聊、指定群聊、话题和附件保存 |
-| wechat | 已绑定凭据的微信 iLink 私聊 |
+| feishu | 飞书长连接、私聊、指定群聊、话题、附件、卡片、文档、多维表格、日历及媒体识别 |
+| wechat | 微信 iLink 私聊，支持宿主扫码配置或已有凭据 |
 | wecom | 企业微信智能机器人 WebSocket |
 | dingtalk | 钉钉 Stream 消息和会话回复 |
 | search | Wikipedia 和 GitHub 搜索 |
-| browser | 无头 Chrome 或 Edge 读取公开 HTTPS 页面的静态正文和链接 |
+| browser | 独立无头 Chrome 或 Edge 阅读、同源交互、截图、文件传输和本机音频解码 |
 | tools | 本地 JSON、字数和 SHA-256 |
 
 四个外部平台均为预览适配器，使用模拟事件做协议测试，尚未以真实账号验证生产收发。Telegram 由 Agent 内置。生产适配器的 [IPC 协议与发布流程](docs/adapters.md) 与 [早期独立回环草案](docs/channel-v1.md) 分开维护。
