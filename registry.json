@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "name": "OpenCoT Plugins",
+  "plugins": [],
+  "examples": [
+    { "id": "loopback", "manifest": "examples/loopback/plugin.json" }
+  ]
+}

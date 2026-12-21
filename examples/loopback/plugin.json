@@ -1,0 +1,12 @@
+{
+  "id": "loopback",
+  "name": "Local loopback",
+  "version": "0.1.0",
+  "kind": "channel",
+  "protocol": "opencot.channel/1-draft",
+  "runtime": "node",
+  "entry": "index.mjs",
+  "capabilities": ["text", "delivery-receipt"],
+  "permissions": [],
+  "license": "MIT"
+}

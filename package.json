@@ -1,0 +1,13 @@
+{
+  "name": "opencot-plugins",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:opencots/opencot-plugins",
+  "engines": { "node": ">=22.16.0" },
+  "scripts": {
+    "catalog": "node scripts/catalog.mjs",
+    "demo": "node scripts/demo.mjs",
+    "test": "node --test"
+  }
+}
