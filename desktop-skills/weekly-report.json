@@ -1,0 +1,11 @@
+{
+  "spec": {
+    "format": "opencot.desktop/1",
+    "id": "weekly-report",
+    "name": "每周报表摘要",
+    "kind": "report",
+    "goal": "汇总本周销售额、订单数和异常项。只引用材料中的数据，缺少数据时明确说明。",
+    "steps": []
+  },
+  "hash": "a9dead6d609f8a1564260fc31281da66c8b85500ff8953bfddcc2411a31b2ba2"
+}

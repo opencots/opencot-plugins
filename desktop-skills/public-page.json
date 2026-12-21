@@ -1,0 +1,12 @@
+{
+  "spec": {
+    "format": "opencot.desktop/1",
+    "id": "public-page",
+    "name": "阅读公开网页",
+    "kind": "browser",
+    "goal": "读取公开示例页面内容。",
+    "steps": [],
+    "url": "https://example.com/"
+  },
+  "hash": "55e08bd3312800da550e4bd8c98cefd16f2e22e52b611c2c16a90d720a07343e"
+}

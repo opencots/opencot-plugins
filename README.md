@@ -4,6 +4,18 @@
 
 **[OpenCoT Agent v0.9.12](https://github.com/opencots/opencot-agent/releases/tag/v0.9.12)** 支持本目录中的官方适配器。桌面独立模式尚未直接接入本仓。原始 NDJSON 示例仍可离线运行。正式适配器使用独立的 Node IPC 进程接口。
 
+## 电脑技能示例
+
+[desktop-skills](desktop-skills/) 收录 Agent v0.9.14 的三份可移植示例。打开本机 Web 控制台「电脑调度 → 技能库 → 内置示例」，也可以在「导入」粘贴对应 JSON。导入后默认停用。
+
+| 示例 | 单独授权的内容 |
+| --- | --- |
+| [每周报表摘要](desktop-skills/weekly-report.json) | 接收模型和本机工作区文本。每周五 17 点的计划使用 `0 17 * * 5`，时区选 `Asia/Shanghai` |
+| [阅读公开网页](desktop-skills/public-page.json) | 启用浏览器插件，确认固定公开网址。修改网址后另存为新版本 |
+| [收取工作区成果](desktop-skills/collect-file.json) | 指定允许读取的文件，按需允许附件或正文回传 |
+
+每份示例包含 `spec` 和按 UTF-8 计算的 `SHA-256(JSON.stringify(spec))`。修改后用 Agent 再次导出。提交前核对没有私人资料、设备路径、凭据、权限和可执行脚本。摘要用于核对版本，不能证明来源。每个执行端须对相同版本单独授权。在本仓运行 `node scripts/index.mjs` 更新目录。开发时可附加 `--bundle` 同步到同级 Agent 源码。
+
 ## 技能目录
 
 [skills](skills) 包含周报整理和需求评审两个可安装示例。技能只包含提示词和元数据，由 [lib/skill.mjs](lib/skill.mjs) 校验。每个文件名与技能 ID 对应，示例和 1 至 5 个步骤必填。首步必须引用 `{{input}}`，后续可引用 `{{previous}}`。不允许执行脚本或声明额外权限。使用 `node scripts/index.mjs` 生成目录，提交前执行 `node --test`。在相邻的 Agent 开发仓库中同步内置目录可加 `--bundle`。

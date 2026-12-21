@@ -1,0 +1,11 @@
+{
+  "spec": {
+    "format": "opencot.desktop/1",
+    "id": "collect-file",
+    "name": "收取工作区成果",
+    "kind": "transfer",
+    "goal": "取回主人在本机授权的固定文件或已核对文本。",
+    "steps": []
+  },
+  "hash": "b567c03896b07b8b6c178a684799d6db45219c918b95128d213b6c03992f97a1"
+}
