@@ -3,6 +3,125 @@
   "name": "OpenCoT Plugins",
   "plugins": [],
   "examples": [
-    { "id": "loopback", "manifest": "examples/loopback/plugin.json" }
+    {
+      "id": "loopback",
+      "manifest": "examples/loopback/plugin.json"
+    }
+  ],
+  "adapters": [
+    {
+      "id": "loopback",
+      "kind": "channel",
+      "name": "本地回环",
+      "permissions": [],
+      "version": "1.0.0",
+      "license": "MIT",
+      "protocol": "opencot.ipc/1",
+      "sha256": "bf88fba4a9e9df751516aa9779be2e3183c0bd8cc92d97547df17fa6e52b465e",
+      "worker": "22088f9f5f9d871bd5d94b1f4475b0a531557c79408a43b08391bd50093236a7",
+      "size": 182
+    },
+    {
+      "id": "feishu",
+      "kind": "channel",
+      "name": "飞书",
+      "permissions": [
+        "飞书长连接",
+        "消息收发"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "protocol": "opencot.ipc/1",
+      "sha256": "d372cf2a85f86755d1812cbf456c27928cb6a318e7ca51bc1aed322c16980328",
+      "worker": "22088f9f5f9d871bd5d94b1f4475b0a531557c79408a43b08391bd50093236a7",
+      "size": 5524
+    },
+    {
+      "id": "wechat",
+      "kind": "channel",
+      "name": "个人微信",
+      "permissions": [
+        "微信 iLink",
+        "消息收发"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "protocol": "opencot.ipc/1",
+      "sha256": "6b5d69b51ea7e827c501255fa6705516822d020b9b7f0db38e08715dd173baaf",
+      "worker": "22088f9f5f9d871bd5d94b1f4475b0a531557c79408a43b08391bd50093236a7",
+      "size": 1873
+    },
+    {
+      "id": "wecom",
+      "kind": "channel",
+      "name": "企业微信",
+      "permissions": [
+        "智能机器人长连接",
+        "消息收发"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "protocol": "opencot.ipc/1",
+      "sha256": "7cc693a5b2ec5bd866f335354bac75a97682ed0cbb603950ba2cf870909626f0",
+      "worker": "22088f9f5f9d871bd5d94b1f4475b0a531557c79408a43b08391bd50093236a7",
+      "size": 1655
+    },
+    {
+      "id": "dingtalk",
+      "kind": "channel",
+      "name": "钉钉",
+      "permissions": [
+        "钉钉 Stream",
+        "消息收发"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "protocol": "opencot.ipc/1",
+      "sha256": "4f6bc935c03a30978a87c3e03ab7aefe20ef43c247cbf26dc67249ac7ff169c7",
+      "worker": "22088f9f5f9d871bd5d94b1f4475b0a531557c79408a43b08391bd50093236a7",
+      "size": 1926
+    },
+    {
+      "id": "search",
+      "kind": "tool",
+      "name": "联网搜索",
+      "permissions": [
+        "Wikipedia",
+        "GitHub 搜索"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "protocol": "opencot.ipc/1",
+      "sha256": "086836aa4f117e4bd5d53a8026de815f20c0ac26936388860f5ca08f4ddab507",
+      "worker": "22088f9f5f9d871bd5d94b1f4475b0a531557c79408a43b08391bd50093236a7",
+      "size": 1162
+    },
+    {
+      "id": "browser",
+      "kind": "tool",
+      "name": "浏览器阅读",
+      "permissions": [
+        "访问指定的公开 HTTPS 页面",
+        "启动独立无头浏览器"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "protocol": "opencot.ipc/1",
+      "sha256": "58124a0d7aacfae927622a8310ae7fadd92ffb6a5228df61c248f6d80f9fe44f",
+      "worker": "22088f9f5f9d871bd5d94b1f4475b0a531557c79408a43b08391bd50093236a7",
+      "size": 4745
+    },
+    {
+      "id": "tools",
+      "kind": "tool",
+      "name": "文本工具",
+      "permissions": [],
+      "version": "1.0.0",
+      "license": "MIT",
+      "protocol": "opencot.ipc/1",
+      "sha256": "8dfe6b1a710b41beace1d834f9c826a7f1373ec797895433427534e234133d79",
+      "worker": "22088f9f5f9d871bd5d94b1f4475b0a531557c79408a43b08391bd50093236a7",
+      "size": 595
+    }
   ]
 }

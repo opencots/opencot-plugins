@@ -47,5 +47,8 @@ export async function catalog(index) {
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  console.log(JSON.stringify(await catalog(), null, 2))
+  const index=await json('registry.json')
+  const examples=await catalog(index)
+  const adapters=index.adapters.map(({id,name,version,kind})=>({id,name,version,kind,status:'adapter'}))
+  console.log(JSON.stringify({adapters,examples}, null, 2))
 }
