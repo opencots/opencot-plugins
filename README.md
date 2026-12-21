@@ -2,7 +2,7 @@
 
 面向 OpenCoT Agent 和桌面端的插件目录与渠道协议草案。第一个示例用本机子进程模拟一条私聊，演示如何收消息、回复、确认投递，并识别重复事件。
 
-**[OpenCoT Agent v0.9.9](https://github.com/opencots/opencot-agent/releases/tag/v0.9.9)** 支持本目录中除电脑操作以外的官方适配器。桌面独立模式尚未直接接入本仓。原始 NDJSON 示例仍可离线运行。正式适配器使用独立的 Node IPC 进程接口。
+**[OpenCoT Agent v0.9.12](https://github.com/opencots/opencot-agent/releases/tag/v0.9.12)** 支持本目录中的官方适配器。桌面独立模式尚未直接接入本仓。原始 NDJSON 示例仍可离线运行。正式适配器使用独立的 Node IPC 进程接口。
 
 ## 技能目录
 
@@ -20,7 +20,7 @@ opencot-agent plugin list
 opencot-agent plugin install feishu
 ```
 
-安装后通过本机界面填写凭据和主人 ID，再启用插件。各平台前置条件、操作范围和限制详见 [Agent 渠道说明](https://github.com/opencots/opencot-agent/blob/v0.9.9/README.md#插件与渠道)。
+安装后通过本机界面填写凭据和主人 ID，再启用插件。各平台前置条件、操作范围和限制详见 [Agent 渠道说明](https://github.com/opencots/opencot-agent/blob/v0.9.12/README.md#插件与渠道)。
 
 | ID | 功能 |
 | --- | --- |
@@ -32,7 +32,7 @@ opencot-agent plugin install feishu
 | search | Wikipedia 和 GitHub 搜索 |
 | browser | 独立无头 Chrome 或 Edge 阅读、同源交互、截图、文件传输和本机音频解码 |
 | tools | 本地 JSON、字数和 SHA-256 |
-| computer | 需 Agent v0.9.12 开发版。通过 [NOCA](https://github.com/NVIDIA/NOCA/releases/tag/v0.0.1) 预览和操作本机授权窗口，控制器需另行下载 |
+| computer | 需 Agent v0.9.12 或更高版本。通过 [NOCA](https://github.com/NVIDIA/NOCA/releases/tag/v0.0.1) 预览和操作本机授权窗口，控制器需另行下载 |
 
 四个外部平台均为预览适配器，使用模拟事件做协议测试，尚未以真实账号验证生产收发。Telegram 由 Agent 内置。生产适配器的 [IPC 协议与发布流程](docs/adapters.md) 与 [早期独立回环草案](docs/channel-v1.md) 分开维护。
 

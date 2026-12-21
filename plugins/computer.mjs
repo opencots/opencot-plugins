@@ -26,11 +26,12 @@ function transport({port,ca,token}){
       })
       res.on('end',()=>{
         try{
-          check(res.statusCode===200)
+          check(res.statusCode===200||path==='/health/ready'&&res.statusCode===503)
           const bytes=Buffer.concat(chunks)
           if(raw)return resolve(bytes)
           const envelope=JSON.parse(bytes.toString())
           check(envelope.ok===true&&envelope.data)
+          if(res.statusCode===503)check(envelope.data.ready===false)
           resolve(envelope.data)
         }catch(e){reject(e)}
       })
@@ -80,7 +81,7 @@ export function outcome(data){
 
 export async function computer({connection,op,root,lane,pid,action,state,key}){
   const call=transport(connection)
-  if(op==='health'){await call('/health/ready');return {ready:true}}
+  if(op==='health')return {ready:(await call('/health/ready')).ready===true}
   if(op==='windows'){
     const query=Number.isSafeInteger(pid)&&pid>0?'?pid='+pid:''
     const {roots}=await call('/accessibility/windows'+query)
