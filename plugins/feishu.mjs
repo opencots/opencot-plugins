@@ -182,7 +182,9 @@ run(async ({appId,appSecret},receive)=>{
         const m=envelope.event.message
         const attachment=['file','image','audio'].includes(m.message_type)?JSON.parse(m.content):null
         const resource=attachment?.image_key||attachment?.file_key
-        await receive(message,{replyTo:message.messageId,...(resource?{resource,type:m.message_type}:{})})
+        // Only a native direct reply can refer to a delivered approval.
+        const quoted=m.chat_type==='p2p'&&m.message_type==='text'&&typeof m.parent_id==='string'&&/^[A-Za-z0-9_-]{1,256}$/.test(m.parent_id)?m.parent_id:undefined
+        await receive(message,{replyTo:message.messageId,...(quoted?{quoted}:{}),...(resource?{resource,type:m.message_type}:{})})
       }
     }
     ws.send(encode([...fields.filter(([n])=>n!==8),[8,JSON.stringify({code:200})]]))

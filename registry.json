@@ -29,12 +29,12 @@
         "飞书长连接",
         "消息收发"
       ],
-      "version": "1.1.1",
+      "version": "1.1.2",
       "license": "MIT",
       "protocol": "opencot.ipc/1",
-      "sha256": "40049fa7d3b80add06508a2bad12825d7ff1c2d467009a3e76c2f372c42db453",
+      "sha256": "20f505a9d79c6973621d166ea8bbd56d908849f538c1042b8ed8a6129cd12b68",
       "worker": "22088f9f5f9d871bd5d94b1f4475b0a531557c79408a43b08391bd50093236a7",
-      "size": 9657
+      "size": 9917
     },
     {
       "id": "wechat",
