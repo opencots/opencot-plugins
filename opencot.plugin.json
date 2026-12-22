@@ -1,0 +1,27 @@
+{
+  "manifest": {
+    "format": "opencot.package/1",
+    "repository": "opencots/opencot-plugins",
+    "id": "tidy-notes",
+    "name": "整理清单",
+    "description": "将多行文本去重、移除空行并编号。只在本机运行。",
+    "kind": "tool",
+    "version": "1.0.0",
+    "permissions": [
+      "text"
+    ],
+    "requires": {
+      "agent": "0.9.20",
+      "plugins": {}
+    },
+    "steps": [
+      "trim-lines",
+      "drop-blank",
+      "unique-lines",
+      "number-lines"
+    ],
+    "example": " 核对进度\n准备材料\n核对进度"
+  },
+  "publicKey": "MCowBQYDK2VwAyEAeBKJ8kDLdW9q38PLE7ZBgKLySAhRanFgNO6pl8J6eOw=",
+  "signature": "2Y+/B88Gp6f+ZYqm5FvUV2+b0dk+nnCMT2hcFZI434P+62r89tEUbWCKV2Lu4m1S6le/9EOZP3otCmlBSWDiCQ=="
+}

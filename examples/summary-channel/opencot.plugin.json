@@ -1,0 +1,28 @@
+{
+  "manifest": {
+    "format": "opencot.package/1",
+    "repository": "opencots/opencot-plugins",
+    "id": "summary-channel",
+    "name": "回环清单",
+    "description": "将每行摘要整理为清单，确认后投递至本机回环的主人私聊。",
+    "kind": "channel",
+    "version": "1.0.0",
+    "permissions": [
+      "text",
+      "owner-message"
+    ],
+    "requires": {
+      "agent": "0.9.20",
+      "plugins": {},
+      "channel": "loopback"
+    },
+    "steps": [
+      "trim-lines",
+      "drop-blank",
+      "bullet-lines"
+    ],
+    "example": "整理需求\n核对进度"
+  },
+  "publicKey": "MCowBQYDK2VwAyEAeBKJ8kDLdW9q38PLE7ZBgKLySAhRanFgNO6pl8J6eOw=",
+  "signature": "TYeXjC0UJmfd08gVTe/76tdFSNBVKwyzXY19BWMHsO8iiMsnKKCrXxmWu7IlCqOug3ru0JuoTFZrLjfxspi4Aw=="
+}

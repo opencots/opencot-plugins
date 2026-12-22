@@ -2,7 +2,15 @@
 
 面向 OpenCoT Agent 和桌面端的插件目录与渠道协议草案。第一个示例用本机子进程模拟一条私聊，演示如何收消息、回复、确认投递，并识别重复事件。
 
-**[OpenCoT Agent v0.9.18](https://github.com/opencots/opencot-agent/releases/tag/v0.9.18)** 支持本目录中的官方适配器。桌面独立模式尚未直接接入本仓。原始 NDJSON 示例仍可离线运行。正式适配器使用独立的 Node IPC 进程接口。
+**[OpenCoT Agent v0.9.20](https://github.com/opencots/opencot-agent/releases/tag/v0.9.20)** 支持本目录中的官方适配器和独立签名插件。桌面独立模式尚未直接接入本仓。原始 NDJSON 示例仍可离线运行。正式适配器使用独立的 Node IPC 进程接口。
+
+## 独立签名插件
+
+用 `opencot-agent plugin catalog` 查看示例，`opencot-agent plugin review github:opencots/opencot-plugins` 检查本地清单整理工具。网络受限时可用 `opencot-agent plugin review builtin:tidy-notes` 预览。独立插件支持本机文本处理、无工具的模型技能和主人确认后发送的渠道模板。
+
+第三方作者可使用[开发指南与签名 SDK](docs/signed-plugins.md) 将插件放在自己的公开仓库，直接按提交、标签或分支安装，无需改动 Agent 的内置清单。核对作者指纹、权限和全部步骤后再启用。公开示例还包括[简报复核](examples/brief/opencot.plugin.json)和[回环清单](examples/summary-channel/opencot.plugin.json)。
+
+## 官方适配器
 
 Agent v0.9.18 按会话调度，同一渠道的不同群聊和话题可并行处理。已安装的飞书适配器可在本机执行 `opencot-agent plugin update feishu` 升级到 1.1.1。新版只在获取发送凭据失败、正文尚未提交时返回[可重试结果](docs/adapters.md#调度与回执)。超时或丢失回执仍需核实送达情况。
 

@@ -1,0 +1,25 @@
+{
+  "manifest": {
+    "format": "opencot.package/1",
+    "repository": "opencots/opencot-plugins",
+    "id": "brief-review",
+    "name": "简报复核",
+    "description": "将输入交给当前模型复核，列出结论、待核事实和遗漏。",
+    "kind": "skill",
+    "version": "1.0.0",
+    "permissions": [
+      "text",
+      "model"
+    ],
+    "requires": {
+      "agent": "0.9.20",
+      "plugins": {}
+    },
+    "steps": [
+      "请复核下面的简报，仅基于原文给出结论、待核事实和遗漏，保留原始数字。\n{{input}}"
+    ],
+    "example": "新功能已有 12 位用户试用，反馈尚未汇总。"
+  },
+  "publicKey": "MCowBQYDK2VwAyEAeBKJ8kDLdW9q38PLE7ZBgKLySAhRanFgNO6pl8J6eOw=",
+  "signature": "1MLOACJQJ9mavkBFYxaSq335kwvffbEPL7RlSGl2lvqDXeuCvfQ9/4OWKYAUyW6+1fQ1o8KHPS4CHFJ41ctPCQ=="
+}
