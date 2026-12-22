@@ -1,0 +1,30 @@
+{
+  "format": "opencot.pets/1",
+  "themes": [
+    {
+      "id": "weite",
+      "name": "维特",
+      "accent": "#3663C9"
+    },
+    {
+      "id": "modou",
+      "name": "墨豆",
+      "accent": "#6950AE"
+    },
+    {
+      "id": "xiaohe",
+      "name": "小禾",
+      "accent": "#177A62"
+    },
+    {
+      "id": "huazhi",
+      "name": "花知",
+      "accent": "#AD4964"
+    },
+    {
+      "id": "mengdie",
+      "name": "梦蝶",
+      "accent": "#176A8F"
+    }
+  ]
+}
