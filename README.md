@@ -2,7 +2,7 @@
 
 ## 原生桌宠主题 · Agent v0.9.33
 
-[主题示例](examples/pets/themes.json)为五个原生角色指定显示名称和强调色。格式为 `opencot.pets/1`。每个角色使用一个固定 id、1 至 12 个字母或数字组成的名称和一组十六进制 RGB 颜色。使用 `node --test test/pet-themes.test.mjs` 核对格式。两仓相邻时执行 `node scripts/index.mjs --bundle` 生成 Agent 内置清单，重新编译安装包后生效。
+[主题示例](examples/pets/themes.json)为五只原生蚂蚁桌宠指定显示名称和强调色。格式为 `opencot.pets/1`。每个角色使用一个固定 id、1 至 12 个字母或数字组成的名称和一组十六进制 RGB 颜色。使用 `node --test test/pet-themes.test.mjs` 核对格式。两仓相邻时执行 `node scripts/index.mjs --bundle` 生成 Agent 内置清单，重新编译安装包后生效。
 
 清单不能注册脚本或请求运行权限。角色绘制和动画由 Windows 原生托盘提供，聊天、模型和审批权限由对应实例处理。桌宠可以分别开启，详见 [Agent 使用指南](https://github.com/opencots/opencot-agent/blob/v0.9.33/docs/pets-v33.md)。
 
