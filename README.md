@@ -1,5 +1,9 @@
 # OpenCoT Plugins
 
+## 隔离运行和自动评测
+
+Agent v0.9.25 支持在无网络、无主机目录挂载的临时容器运行[日志计数脚本](examples/isolated-report/report.mjs)，并通过[评测工具](scripts/evaluate.mjs)按合成样例检查执行引擎。[登记、试运行与自动化步骤](docs/engines-v25.md)
+
 ## 本地 MCP 示例
 
 Agent v0.9.23 可以单独登记 [MCP 行统计工具](examples/mcp-echo/server.mjs)。它是一个无第三方依赖的单文件 stdio 服务。请先审查代码，再按[登记、试用和移除步骤](https://github.com/opencots/opencot-agent/blob/main/docs/mcp-v23.md)操作。插件市场不会自动下载或启动此示例。
