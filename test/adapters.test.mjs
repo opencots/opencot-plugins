@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
-import { decode as feishu,encode,decodeFields } from '../plugins/feishu.mjs'
+import { decode as feishu,encode,decodeFields,deliverText } from '../plugins/feishu.mjs'
 import { decode as dingtalk,checkWebhook } from '../plugins/dingtalk.mjs'
 import { decode as wechat } from '../plugins/wechat.mjs'
 import { decode as wecom } from '../plugins/wecom.mjs'
@@ -24,6 +24,23 @@ test('Feishu identities, group topics and attachments',()=>{
   assert.deepEqual(feishu(envelope),{senderId:'ou_a',conversationId:'oc_a',conversationKind:'group',messageId:'om_a',topic:'t1',text:'[文件] 文档.pdf'})
   event.sender.sender_type='app'
   assert.equal(feishu(envelope),undefined)
+})
+test('Feishu only reports pre-delivery authorization failure as safe to retry',async()=>{
+  const event={deliveryId:'test-0',message:{conversationId:'dm',text:'test'},route:{replyTo:'om_1'}}
+  const attempts=[]
+  const post=async(url,body)=>{
+    attempts.push([new URL(url).pathname,body.uuid,body.receive_id])
+    return {code:0,data:{message_id:'ok'}}
+  }
+  assert.deepEqual(await deliverText(event,async()=>{throw Error('private')},post),{undelivered:'authorization'})
+  assert.deepEqual(attempts,[])
+  const token=async()=>'mock'
+  await assert.rejects(deliverText(event,token,async()=>{throw Error('timeout')}))
+  await assert.rejects(deliverText(event,token,async()=>({code:0,data:{}})))
+  await assert.rejects(deliverText(event,token,async()=>({code:0,data:{message_id:{undelivered:'authorization'}}})))
+  assert.equal(await deliverText(event,token,post),'ok')
+  assert.equal(await deliverText({...event,route:{}},token,post),'ok')
+  assert.deepEqual(attempts,[['/open-apis/im/v1/messages/om_1/reply','test-0',undefined],['/open-apis/im/v1/messages','test-0','dm']])
 })
 test('WeCom, WeChat and DingTalk normalize private and group addresses',()=>{
   assert.equal(wecom({chattype:'single',from:{userid:'u'},text:{content:'hi'},msgid:'1'}).conversationId,'u')

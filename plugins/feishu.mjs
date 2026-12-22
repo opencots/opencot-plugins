@@ -129,6 +129,19 @@ export async function office(input,token,transport=fetch){
   }
 }
 
+// Only the credential exchange is known to precede every message request.
+// A rejected/timed-out POST below must never be reported as safe to replay.
+export async function deliverText({message,deliveryId,route},token,send=post){
+  const uri=route.replyTo?'/'+encodeURIComponent(route.replyTo)+'/reply':'?receive_id_type=chat_id'
+  let credential
+  try{credential=await token()}catch{return {undelivered:'authorization'}}
+  const result=await send(host+'/open-apis/im/v1/messages'+uri,
+    {msg_type:'text',content:JSON.stringify({text:message.text}),uuid:deliveryId,
+      ...(route.replyTo?{}:{receive_id:message.conversationId})},{Authorization:'Bearer '+credential})
+  if(result.code!==0||typeof result.data?.message_id!=='string'||!result.data.message_id.trim())throw Error('feishu')
+  return result.data.message_id
+}
+
 run(async ({appId,appSecret},receive)=>{
   const token=async()=>{
     const result=await post(host+'/open-apis/auth/v3/tenant_access_token/internal',{app_id:appId,app_secret:appSecret})
@@ -192,12 +205,6 @@ run(async ({appId,appSecret},receive)=>{
       if(!bytes)throw Error('empty')
       return Buffer.concat(parts).toString('base64')
     },
-    async send({message,deliveryId,route}){
-    const uri=route.replyTo?'/'+encodeURIComponent(route.replyTo)+'/reply':'?receive_id_type=chat_id'
-    const result=await post(host+'/open-apis/im/v1/messages'+uri,
-      {msg_type:'text',content:JSON.stringify({text:message.text}),uuid:deliveryId,
-        ...(route.replyTo?{}:{receive_id:message.conversationId})},{Authorization:'Bearer '+await token()})
-    if(result.code!==0||!result.data?.message_id)throw Error('feishu')
-    return result.data.message_id
-  }}
+    send:input=>deliverText(input,token)
+  }
 })

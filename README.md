@@ -2,11 +2,13 @@
 
 面向 OpenCoT Agent 和桌面端的插件目录与渠道协议草案。第一个示例用本机子进程模拟一条私聊，演示如何收消息、回复、确认投递，并识别重复事件。
 
-**[OpenCoT Agent v0.9.15](https://github.com/opencots/opencot-agent/releases/tag/v0.9.15)** 支持本目录中的官方适配器。桌面独立模式尚未直接接入本仓。原始 NDJSON 示例仍可离线运行。正式适配器使用独立的 Node IPC 进程接口。
+**[OpenCoT Agent v0.9.18](https://github.com/opencots/opencot-agent/releases/tag/v0.9.18)** 支持本目录中的官方适配器。桌面独立模式尚未直接接入本仓。原始 NDJSON 示例仍可离线运行。正式适配器使用独立的 Node IPC 进程接口。
+
+Agent v0.9.18 按会话调度，同一渠道的不同群聊和话题可并行处理。已安装的飞书适配器可在本机执行 `opencot-agent plugin update feishu` 升级到 1.1.1。新版只在获取发送凭据失败、正文尚未提交时返回[可重试结果](docs/adapters.md#调度与回执)。超时或丢失回执仍需核实送达情况。
 
 ## 私有记忆与技能分享
 
-Agent v0.9.15 在主机内维护[五层记忆](https://github.com/opencots/opencot-agent/blob/v0.9.15/README.md#五层记忆)。渠道插件不需要访问记忆文件。请只分享已审阅的技能目标与步骤，导出前检查其中是否有客户信息、项目细节或敏感数据。请勿将用户画像、会话日志、私有记忆目录、节点凭据或 SQLite 数据库加入本仓。
+Agent v0.9.18 在主机内维护[五层记忆](https://github.com/opencots/opencot-agent/blob/v0.9.18/README.md#五层记忆)。渠道插件不需要访问记忆文件。请只分享已审阅的技能目标与步骤，导出前检查其中是否有客户信息、项目细节或敏感数据。请勿将用户画像、会话日志、私有记忆目录、节点凭据或 SQLite 数据库加入本仓。
 
 ## 电脑技能示例
 
@@ -36,7 +38,7 @@ opencot-agent plugin list
 opencot-agent plugin install feishu
 ```
 
-安装后通过本机界面填写凭据和主人 ID，再启用插件。各平台前置条件、操作范围和限制详见 [Agent 渠道说明](https://github.com/opencots/opencot-agent/blob/v0.9.15/README.md#插件与渠道)。
+安装后通过本机界面填写凭据和主人 ID，再启用插件。各平台前置条件、操作范围和限制详见 [Agent 渠道说明](https://github.com/opencots/opencot-agent/blob/v0.9.18/README.md#插件与渠道)。
 
 | ID | 功能 |
 | --- | --- |
