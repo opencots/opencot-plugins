@@ -26,7 +26,7 @@ for(const [id,kind,name,permissions] of [
   ['computer','tool','电脑操作',['本机 NOCA 窗口观察','审批后操作指定窗口']]
 ]){
   const code=codes[id]=await source(id)
-  const version=id==='feishu'?'1.1.1':['browser','wechat'].includes(id)?'1.1.0':'1.0.0'
+  const version=id==='feishu'?'1.1.1':id==='browser'?'1.2.0':id==='wechat'?'1.1.0':'1.0.0'
   registry.adapters.push({id,kind,name,permissions,version,license:'MIT',protocol:'opencot.ipc/1',
     sha256:sha(code),worker:sha(common),size:Buffer.byteLength(code)})
 }

@@ -1,5 +1,9 @@
 # OpenCoT Plugins
 
+## 临时浏览器 1.2.0
+
+配合 Agent v0.9.28 使用[多标签、语义定位和回执核对](docs/browser-v28.md)。本机工作流可以明确授权单个只读登录步骤。已有安装需要在插件页更新浏览器插件。每次操作使用新建的隔离会话。
+
 ## 隔离运行和自动评测
 
 Agent v0.9.25 支持在无网络、无主机目录挂载的临时容器运行[日志计数脚本](examples/isolated-report/report.mjs)，并通过[评测工具](scripts/evaluate.mjs)按合成样例检查执行引擎。[登记、试运行与自动化步骤](docs/engines-v25.md)

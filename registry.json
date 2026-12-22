@@ -104,12 +104,12 @@
         "访问指定的公开 HTTPS 页面",
         "启动独立无头浏览器"
       ],
-      "version": "1.1.0",
+      "version": "1.2.0",
       "license": "MIT",
       "protocol": "opencot.ipc/1",
-      "sha256": "e93828e6006908a35b87394bbee4cd0b1a78e3b273960eea5eda16820440848e",
+      "sha256": "b51d612cbe7380cc4ed593f3354780ddc868aa087e844a2ce141571f372590e6",
       "worker": "22088f9f5f9d871bd5d94b1f4475b0a531557c79408a43b08391bd50093236a7",
-      "size": 14128
+      "size": 25586
     },
     {
       "id": "tools",
