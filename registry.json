@@ -228,6 +228,16 @@
       "ref": "github:opencots/opencot-plugins/examples/summary-channel",
       "author": "7b1a8538d7c368e7f6aeb3ab0cc8342ab681b2b3d1e7f49ffdf6c6373a5d1d97",
       "digest": "b64c34fe69a1a072fe2287ef4f0fee332a5e76b5062a62dd7185880a0694ade7"
+    },
+    {
+      "id": "courier",
+      "name": "信使 · 独立私聊",
+      "description": "本机独立客户端向已绑定的主人私聊收发文字。每条新消息会调用模型，可能计费。需另行绑定和启动本机客户端。",
+      "version": "1.0.0",
+      "kind": "adapter",
+      "ref": "github:opencots/opencot-plugins/examples/courier",
+      "author": "22c5a88d11cfbe3f247db32c977a6f99cc86300a3ee3a235d98b9ea08a370a44",
+      "digest": "45e159e8d7a7d3eb0515ad86ce1287fe419e5d8cd1beb1f8d1fb87e730d423f7"
     }
   ]
 }

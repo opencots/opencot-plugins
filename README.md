@@ -1,8 +1,16 @@
 # OpenCoT Plugins
 
+## 本地 MCP 示例
+
+Agent v0.9.23 可以单独登记 [MCP 行统计工具](examples/mcp-echo/server.mjs)。它是一个无第三方依赖的单文件 stdio 服务。请先审查代码，再按[登记、试用和移除步骤](https://github.com/opencots/opencot-agent/blob/main/docs/mcp-v23.md)操作。插件市场不会自动下载或启动此示例。
+
 面向 OpenCoT Agent 和桌面端的插件目录与渠道协议草案。第一个示例用本机子进程模拟一条私聊，演示如何收消息、回复、确认投递，并识别重复事件。
 
-**[OpenCoT Agent v0.9.20](https://github.com/opencots/opencot-agent/releases/tag/v0.9.20)** 支持本目录中的官方适配器和独立签名插件。桌面独立模式尚未直接接入本仓。原始 NDJSON 示例仍可离线运行。正式适配器使用独立的 Node IPC 进程接口。
+**[OpenCoT Agent v0.9.23](https://github.com/opencots/opencot-agent/releases/tag/v0.9.23)** 支持本目录中的官方适配器和独立签名插件。桌面独立模式尚未直接接入本仓。原始 NDJSON 示例仍可离线运行。正式适配器使用独立的 Node IPC 进程接口。
+
+## 独立双向渠道
+
+通过[渠道 SDK](docs/channel-sdk.md) 在外部进程接收主人的平台私聊、提交给模型、领取并确认回复。安装签名渠道声明后，还须在本机 CLI 绑定主人和私聊 ID 并单独启用。可以参考[信使客户端](examples/courier/client.mjs)实现新的平台连接，无需改动 Agent 内核。客户端代码需独立审查和运行。
 
 ## 独立签名插件
 
@@ -34,7 +42,7 @@ Agent v0.9.18 在主机内维护[五层记忆](https://github.com/opencots/openc
 
 [skills](skills) 包含周报整理和需求评审两个可安装示例。技能只包含提示词和元数据，由 [lib/skill.mjs](lib/skill.mjs) 校验。每个文件名与技能 ID 对应，示例和 1 至 5 个步骤必填。首步必须引用 `{{input}}`，后续可引用 `{{previous}}`。不允许执行脚本或声明额外权限。使用 `node scripts/index.mjs` 生成目录，提交前执行 `node --test`。在相邻的 Agent 开发仓库中同步内置目录可加 `--bundle`。
 
-在本机 Agent 的「插件与渠道 → 技能与协作」审查、安装和启用。对话安装需选择「本次执行任务」并批准本次申请。同步目录能发现新技能。新增可执行插件 ID 需要宿主显式支持。
+在本机 Agent 的「插件与渠道 → 技能与协作」审查、安装和启用。对话安装需选择「本次执行任务」并批准本次申请。同步目录能发现新技能。新增宿主启动的官方工作进程需要显式支持。独立私聊进程使用上述渠道 SDK。
 
 ## 在 Agent 中使用
 

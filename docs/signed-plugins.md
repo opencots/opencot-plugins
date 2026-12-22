@@ -42,6 +42,7 @@ node "$sdk/scripts/sign-plugin.mjs" verify opencot.plugin.json
 | --- | --- | --- |
 | `tool` | `["text"]` | 在本机处理文本，1 至 16 步 |
 | `skill` | `["text","model"]` | 1 至 5 条模型提示词，第一步必须含 `{{input}}`，可用 `{{previous}}` 引用上一条回复。模型调用可能计费，无原生工具 |
+| `adapter` | `["owner-dm","model","reply"]` | [独立双向私聊](channel-sdk.md)，使用 `opencot.channel/1`。需要 Agent 0.9.23 以上和本机主人单独绑定，外部进程需另行审查 |
 | `channel` | `["text","owner-message"]` | 先运行文本步骤，主人核对预览后方可投递。额外声明 `requires.channel`，取值为 `loopback`、`feishu`、`wechat`、`wecom` 或 `dingtalk`。宿主核验绑定，不向插件提供凭据和外部收件地址 |
 
 文本步骤按数组顺序应用于前一步结果。支持 `trim`、`trim-lines`、`drop-blank`、`unique-lines`、`sort-lines`、`number-lines`、`bullet-lines`、`split-comma`、`join-comma`、`upper`、`lower`、`count-lines`、`json-pretty`、`json-compact` 和 `prefix-lines:固定前缀`。输入最多 8000 个字符，单步输出最多 16000 个字符。JSON 格式化按 JavaScript 数值精度处理，长编号请使用字符串。

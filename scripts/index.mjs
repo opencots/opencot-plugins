@@ -50,7 +50,7 @@ for(const path of (await readdir(join(root,'desktop-skills'))).sort()){
 }
 registry.packages=[]
 const signedExamples=[]
-for(const dir of ['','examples/brief/','examples/summary-channel/']){
+for(const dir of ['','examples/brief/','examples/summary-channel/','examples/courier/']){
   const bundle=JSON.parse(await readFile(join(root,dir,'opencot.plugin.json'),'utf8'))
   const {id,name,description,version,kind,repository,author,digest}=inspect(bundle)
   if(repository!=='opencots/opencot-plugins'||registry.packages.some(p=>p.id===id))throw Error('Conflicting package source')

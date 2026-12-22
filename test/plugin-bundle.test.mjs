@@ -9,13 +9,14 @@ import {inspect,manifest,transform} from '../lib/plugin-bundle.mjs'
 const read=async path=>JSON.parse(await readFile(new URL('../'+path,import.meta.url),'utf8'))
 const tool=await read('opencot.plugin.json')
 
-test('all three offline examples are signed and the catalog includes the same author fingerprint and digest',async()=>{
+test('offline examples are signed and match their catalog fingerprints and digests',async()=>{
   const {packages}=await read('registry.json')
-  assert.equal(packages.length,3)
+  assert.equal(packages.length,4)
   const author=inspect(tool).author
-  for(const [index,folder] of ['','examples/brief/','examples/summary-channel/'].entries()){
+  for(const [index,folder] of ['','examples/brief/','examples/summary-channel/','examples/courier/'].entries()){
     const meta=inspect(await read(folder+'opencot.plugin.json'))
-    assert.equal(meta.author,author)
+    if(index<3)assert.equal(meta.author,author)
+    else assert.equal(meta.kind,'adapter')
     for(const field of ['author','digest','id','kind','version','description'])assert.equal(meta[field],packages[index][field])
   }
 })
