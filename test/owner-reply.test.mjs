@@ -2,7 +2,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {randomUUID} from 'node:crypto'
-import {ownerReply,approvalMessage} from '../lib/owner-reply.mjs'
+import {ownerReply,approvalMessage,stoppedReview} from '../lib/owner-reply.mjs'
+test('terminal outcomes never come from a parsed reply or an approval',()=>{
+  for(const state of ['denied','expired','deferred']){
+    assert.deepEqual(stoppedReview(state),{ok:false,reason:state,ownerStop:true})
+  }
+  for(const value of ['approved','cancelled','unknown',ownerReply('拒绝',42)])assert.throws(()=>stoppedReview(value))
+})
+
 test('only explicit numbered commands or a strict reply to a specific receipt',()=>{
   const code=randomUUID()
   for(const word of ['同意','拒绝','好的','请同意','/approve wrong','/approve '+code+' again'])assert.equal(ownerReply(word),undefined)
