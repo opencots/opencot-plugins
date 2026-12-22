@@ -1,10 +1,14 @@
 # OpenCoT Plugins
 
-## 原生桌宠主题 · Agent v0.9.34
+## 网页会话与渠道状态 · Agent v0.9.37
+
+[会话来源](lib/conversation-sources.mjs)只为本机控制台展示已安装渠道的名称、连接状态、排队和待核对数量。跨实例冲突时隐藏计数。渠道消息、投递地址、用户标识和审批权限都留在各自的渠道中。插件不读取网页或桌宠草稿。[字段边界测试](test/conversation-sources.test.mjs)随插件测试一起运行。构建步骤与桌宠主题相同。
+
+## 原生桌宠主题 · Agent v0.9.37
 
 [主题示例](examples/pets/themes.json)为五只原生蚂蚁桌宠指定显示名称和强调色。格式为 `opencot.pets/1`。每个角色使用一个固定 id、1 至 12 个字母或数字组成的名称和一组十六进制 RGB 颜色。使用 `node --test test/pet-themes.test.mjs` 核对格式。两仓相邻时执行 `node scripts/index.mjs --bundle` 生成 Agent 内置清单，重新编译安装包后生效。
 
-清单不能注册脚本或请求运行权限。四只手、两只脚的蚂蚁形象（上面一对手招手或托腮，下面一对手自然垂在两侧）和动画由 Windows 原生托盘提供，聊天、模型和审批权限由对应实例处理。桌宠可以分别开启，详见 [Agent 使用指南](https://github.com/opencots/opencot-agent/blob/v0.9.34/docs/pets-v33.md)。
+清单不能注册脚本或请求运行权限。四只手、两只脚的蚂蚁形象（上面一对手招手或托腮，下面一对手自然垂在两侧）和动画由 Windows 原生托盘提供，聊天、模型和审批权限由对应实例处理。桌宠可以分别开启，详见 [Agent 使用指南](https://github.com/opencots/opencot-agent/blob/v0.9.37/docs/pets-v33.md)。
 
 ## 信使受管客户端 1.0.0
 
