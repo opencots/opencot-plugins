@@ -1,5 +1,11 @@
 # OpenCoT Plugins
 
+## 会话中的工具记录 · Agent v0.9.55
+
+`lib/reader-contract.mjs` 提供与 Agent 同步的 `toolEvidence(events, project)`。宿主用它把一次任务的工具调用整理为可显示的名称、结果和可选项目路径。每次最多显示 24 条，完整记录仍在任务回执中。参数、命令正文、工具返回的原文和绝对路径不进入摘要。
+
+只有宿主确认属于当前项目的读取记录才可以提供相对路径，打开文件还需由本机 Agent 重新核对实例、会话、任务和当前工作目录。插件不需要生成 HTML 或接触桌宠的 WebView2。
+
 ## 项目目录意图 · Agent v0.9.54
 
 `lib/folder-intent.mjs` 与 Agent 共享纯文本解析函数 `folderIntent(text)`，供适配器区分目录申请与普通文本。结果仅描述意图，不授予文件权限。不要由插件执行目录操作、代替用户确认或自行拼接项目上下文。
