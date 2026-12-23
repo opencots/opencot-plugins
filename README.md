@@ -1,5 +1,9 @@
 # OpenCoT Plugins
 
+## 渠道会话 · Agent v0.9.48
+
+[渠道会话协议](lib/channel-history.mjs)供本机宿主生成按实例、绑定、私聊或群组和话题隔离的会话标识，过滤审批码，校验直接回复并生成幂等投递编号。插件继续使用原来的收发协议，不能指定 Web 回复的目标。宿主从已验证的来信中获取投递地址。配对适配器仅能向原会话投递，不能审批或授权工作目录。详见 [Agent 渠道会话](https://github.com/opencots/opencot-agent/blob/main/docs/conversations-v37.md#渠道会话)。
+
 ## 审批回执 · Agent v0.9.44
 
 主人拒绝、暂存或审批超时后，主机将已提交的决定标为本轮终止。Agent 内核直接保存回执，跳过本轮剩余工具。[回复解析](lib/owner-reply.mjs)与这个步骤分开。插件不能从聊天正文构造审批权限，也不能通过返回数据触发新的授权。

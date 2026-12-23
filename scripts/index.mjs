@@ -77,6 +77,7 @@ if(process.argv.includes('--bundle')){
   await writeFile(join(agent,'src','channel-setup.mjs'),await readFile(join(root,'lib','channel-setup.mjs')))
   await writeFile(join(agent,'src','owner-reply.mjs'),await readFile(join(root,'lib','owner-reply.mjs')))
   await writeFile(join(agent,'src','chat-question.mjs'),await readFile(join(root,'lib','chat-question.mjs')))
+  await writeFile(join(agent,'src','channel-history.mjs'),await readFile(join(root,'lib','channel-history.mjs')))
   await writeFile(join(agent,'src','conversation-sources.mjs'),await readFile(join(root,'lib','conversation-sources.mjs')))
   await writeFile(join(agent,'src','skill.mjs'),await readFile(join(root,'lib','skill.mjs')))
   await writeFile(join(agent,'src','plugin-bundle.mjs'),await readFile(join(root,'lib','plugin-bundle.mjs')))
