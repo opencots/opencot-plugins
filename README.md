@@ -1,5 +1,11 @@
 # OpenCoT Plugins
 
+## 主人记忆 · Agent v0.9.51
+
+`lib/memory-signal.mjs` 提供无需网络或存储的 `memorySignal(text)` 与 `memoryTopics(text)`。前者返回类别、主题、值及是否需要核对，后者只返回预定义话题。两者都不能判断消息发送者的身份。
+
+插件仍走既有收发协议，发送原始消息信封。Agent 内置同版本规则，在内核核验绑定、私聊来源和会话后决定是否保存。群消息、未验证的来源和普通适配器无权写主人档案。请勿把记忆内容写入插件日志、回执或公开资料。用 `node --test test/memory-signal.test.mjs` 验证规则。
+
 ## 渠道会话 · Agent v0.9.48
 
 [渠道会话协议](lib/channel-history.mjs)供本机宿主生成按实例、绑定、私聊或群组和话题隔离的会话标识，过滤审批码，校验直接回复并生成幂等投递编号。插件继续使用原来的收发协议，不能指定 Web 回复的目标。宿主从已验证的来信中获取投递地址。配对适配器仅能向原会话投递，不能审批或授权工作目录。详见 [Agent 渠道会话](https://github.com/opencots/opencot-agent/blob/main/docs/conversations-v37.md#渠道会话)。
