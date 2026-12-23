@@ -10,6 +10,21 @@
   ],
   "adapters": [
     {
+      "id": "adapter-telegram",
+      "kind": "channel",
+      "name": "Telegram 私聊",
+      "permissions": [
+        "Bot API 长轮询",
+        "主人私聊收发"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "protocol": "opencot.ipc/1",
+      "sha256": "4afc5f1450fea590b09d3ca34f845a56a249d5141537d31bec4bf5d4c1db3c4e",
+      "worker": "22088f9f5f9d871bd5d94b1f4475b0a531557c79408a43b08391bd50093236a7",
+      "size": 2128
+    },
+    {
       "id": "loopback",
       "kind": "channel",
       "name": "本地回环",

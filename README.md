@@ -88,10 +88,11 @@ opencot-agent plugin list
 opencot-agent plugin install feishu
 ```
 
-安装后通过本机界面填写凭据和主人 ID，再启用插件。各平台前置条件、操作范围和限制详见 [Agent 渠道说明](https://github.com/opencots/opencot-agent/blob/v0.9.18/README.md#插件与渠道)。
+v0.9.47 起可以在本机网页或桌宠说“帮我连一下微信”“接入钉钉”或“安装浏览器插件”。宿主按目录展示一次性确认卡片，授权后安装、配置和检查插件进程。微信使用扫码登录，其他平台使用专用凭据表单。手工安装后也可通过本机界面填写凭据和主人 ID，再启用插件。各平台前置条件、操作范围和限制详见 [Agent 渠道说明](https://github.com/opencots/opencot-agent/blob/main/docs/channel-setup.md)。
 
 | ID | 功能 |
 | --- | --- |
+| adapter-telegram | 独立 Telegram Bot 私聊，仅收发主人的文本消息，与内置审批机器人分开 |
 | loopback | 离线收发测试 |
 | feishu | 飞书长连接、私聊、指定群聊、话题、附件、卡片、文档、多维表格、日历及媒体识别 |
 | wechat | 微信 iLink 私聊，支持宿主扫码配置或已有凭据 |
